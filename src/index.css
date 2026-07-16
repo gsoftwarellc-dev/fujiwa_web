@@ -1,44 +1,17 @@
 @import "tailwindcss";
 
 @theme {
-  --font-display: "Poppins", system-ui, sans-serif;
+  --font-display: "Montserrat", system-ui, sans-serif;
   --font-body: "Inter", system-ui, sans-serif;
 
-  /* Three-color palette only: white, blue #1d81c5, red #d81f26 */
-  --color-fujiwa-blue: #1d81c5;
-  --color-fujiwa-blue-light: #1d81c5;
-  --color-fujiwa-blue-dark: #1d81c5;
-  --color-fujiwa-red: #d81f26;
-  --color-fujiwa-ink: #1d81c5;
-  --color-fujiwa-sand: #ffffff;
+  --color-brand: #255aa8;
+  --color-brand-dark: #1c427e;
+  --color-skyline: #e8f1fb;
+  --color-card: #274f95;
+  --color-ink: #1d2f4c;
 
-  --animate-fade-up: fade-up 0.8s ease forwards;
-  --animate-marquee: marquee 32s linear infinite;
-  --animate-float: float 6s ease-in-out infinite;
-  --animate-float-slow: float 9s ease-in-out infinite;
-  --animate-scale-in: scale-in 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-  --animate-shimmer: shimmer 2.5s linear infinite;
-  --animate-underline: underline-grow 0.5s ease forwards;
-}
-
-@keyframes fade-up {
-  from {
-    opacity: 0;
-    transform: translateY(24px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes marquee {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-50%);
-  }
+  --animate-float: float 7s ease-in-out infinite;
+  --animate-soft-bob: soft-bob 9s ease-in-out infinite;
 }
 
 @keyframes float {
@@ -47,36 +20,17 @@
     transform: translateY(0);
   }
   50% {
-    transform: translateY(-14px);
+    transform: translateY(-12px);
   }
 }
 
-@keyframes scale-in {
-  from {
-    opacity: 0;
-    transform: scale(0.92);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
-
-@keyframes shimmer {
-  0% {
-    background-position: -200% 0;
-  }
+@keyframes soft-bob {
+  0%,
   100% {
-    background-position: 200% 0;
+    transform: translateY(0) scale(1);
   }
-}
-
-@keyframes underline-grow {
-  from {
-    transform: scaleX(0);
-  }
-  to {
-    transform: scaleX(1);
+  50% {
+    transform: translateY(-8px) scale(1.01);
   }
 }
 
@@ -87,25 +41,16 @@ html {
 body {
   margin: 0;
   font-family: var(--font-body);
-  background: #fff;
-  color: var(--color-fujiwa-ink);
+  background: var(--color-skyline);
+  color: var(--color-ink);
   -webkit-font-smoothing: antialiased;
 }
 
 ::selection {
-  background: var(--color-fujiwa-blue-light);
-  color: #fff;
+  background: var(--color-brand);
+  color: white;
 }
 
-.ti-widget .ti-col-4 .ti-reviews-container-wrapper {
-  display: flex !important;
-  flex-wrap: wrap !important;
-  justify-content: center;
-  gap: 1.25rem;
-}
-
-.ti-widget .ti-col-4 .ti-review-item {
-  flex: 1 1 380px !important;
-  width: 380px !important;
-  max-width: 380px !important;
+.text-balance {
+  text-wrap: balance;
 }
