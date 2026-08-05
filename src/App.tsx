@@ -1,4 +1,3 @@
-import { Fragment, useState } from "react";
 import Reviews from "./components/Reviews";
 import SiteFooter, { SocialLinks } from "./components/SiteFooter";
 import SiteHeader from "./components/SiteHeader";
@@ -45,82 +44,13 @@ const galleryImages = [
   gallery8,
 ];
 
-// Images and permalinks come straight from the live fujiwatiles.com store.
-const featuredSeries = [
-  {
-    name: "DORIS Series",
-    image: "https://www.fujiwatiles.com/wp-content/uploads/2026/06/Doris-814-French-Grey.png",
-    permalink: "https://www.fujiwatiles.com/products/doris-series/",
-  },
-  {
-    name: "EROS 100 Series",
-    image: "https://www.fujiwatiles.com/wp-content/uploads/2024/02/eros-102.jpg",
-    permalink: "https://www.fujiwatiles.com/products/eros-100-series/",
-  },
-  {
-    name: "EROS 600 Series",
-    image: "https://www.fujiwatiles.com/wp-content/uploads/2024/02/eros-602.jpg",
-    permalink: "https://www.fujiwatiles.com/products/eros-600-series/",
-  },
-  {
-    name: "FLORA Series",
-    image: "https://www.fujiwatiles.com/wp-content/uploads/2025/01/flora-vera.png",
-    permalink: "https://www.fujiwatiles.com/products/flora-series/",
-  },
-  {
-    name: "HEX Series",
-    image: "https://www.fujiwatiles.com/wp-content/uploads/2024/03/hex-10.jpg",
-    permalink: "https://www.fujiwatiles.com/products/hex-series/",
-  },
-  {
-    name: "JOYA 100 Series",
-    image: "https://www.fujiwatiles.com/wp-content/uploads/2024/02/joya-101.jpg",
-    permalink: "https://www.fujiwatiles.com/products/joya-100-series/",
-  },
-  {
-    name: "JOYA 300 Series",
-    image: "https://www.fujiwatiles.com/wp-content/uploads/2024/02/joya-301.jpg",
-    permalink: "https://www.fujiwatiles.com/products/joya-300-series/",
-  },
-  {
-    name: "JOYA 600 Series",
-    image: "https://www.fujiwatiles.com/wp-content/uploads/2024/02/joya-601.jpg",
-    permalink: "https://www.fujiwatiles.com/products/joya-600-series/",
-  },
-  {
-    name: "KAWA Series",
-    image: "https://www.fujiwatiles.com/wp-content/uploads/2024/02/kawa-52.jpg",
-    permalink: "https://www.fujiwatiles.com/products/kawa-series/",
-  },
-  {
-    name: "LOMBO Series",
-    image: "https://www.fujiwatiles.com/wp-content/uploads/2024/02/lombo-830.jpg",
-    permalink: "https://www.fujiwatiles.com/products/lombo-series/",
-  },
-  {
-    name: "METRO Series",
-    image: "https://www.fujiwatiles.com/wp-content/uploads/2026/04/METRO-362-scaled.jpg",
-    permalink: "https://www.fujiwatiles.com/products/metro-series/",
-  },
-  {
-    name: "NAMI 100 Series",
-    image: "https://www.fujiwatiles.com/wp-content/uploads/2024/02/nami-152-fujiwatiles.webp",
-    permalink: "https://www.fujiwatiles.com/products/nami-100-series/",
-  },
-  {
-    name: "NAMI 600 Series",
-    image: "https://www.fujiwatiles.com/wp-content/uploads/2024/05/nami-652.webp",
-    permalink: "https://www.fujiwatiles.com/products/nami-600-series/",
-  },
-];
 
 function App() {
-  const [activeCategory, setActiveCategory] = useState<string>("all");
-
-  const visibleCategories =
-    activeCategory === "all"
-      ? fujiwaCategories
-      : fujiwaCategories.filter((category) => category.slug === activeCategory);
+  // Watermark Mosaics and Depth Markers are not shown on the homepage; they
+  // remain reachable through the header menu and the live store.
+  const visibleCategories = fujiwaCategories.filter(
+    (category) => category.slug === "tile-collections"
+  );
 
   const stripHtml = (value: string) => value.replace(/<[^>]*>/g, "").replace(/&amp;/g, "&").replace(/&#215;/g, "×");
 
@@ -166,7 +96,7 @@ function App() {
                   View Products
                 </a>
                 <a
-                  href="https://www.fujiwatiles.com/order-samples/"
+                  href="https://www.fujiwatiles.com/products/fujiwa-tile-collections/"
                   target="_blank"
                   rel="noreferrer"
                   className="rounded-full bg-white px-6 py-3.5 text-sm font-bold text-brand transition-transform hover:-translate-y-0.5"
@@ -223,49 +153,12 @@ function App() {
               <h2 className="mt-2 text-3xl font-extrabold text-brand sm:text-4xl">Browse the Fujiwa catalog</h2>
             </div>
 
-            <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
-              <button
-                type="button"
-                onClick={() => setActiveCategory("all")}
-                className={`rounded-full px-5 py-2.5 text-[13px] font-bold transition-colors ${
-                  activeCategory === "all"
-                    ? "bg-brand text-white"
-                    : "border border-slate-200 bg-white text-slate-700 hover:border-brand hover:text-brand"
-                }`}
-              >
-                All Products
-              </button>
-              {fujiwaCategories.map((category) => (
-                <button
-                  key={category.slug}
-                  type="button"
-                  onClick={() => setActiveCategory(category.slug)}
-                  className={`rounded-full px-5 py-2.5 text-[13px] font-bold transition-colors ${
-                    activeCategory === category.slug
-                      ? "bg-brand text-white"
-                      : "border border-slate-200 bg-white text-slate-700 hover:border-brand hover:text-brand"
-                  }`}
-                >
-                  {category.name}
-                  <span className="ml-2 opacity-60">{category.count}</span>
-                </button>
-              ))}
-            </div>
-
             <div className="mt-10 space-y-14">
               {visibleCategories.map((category) => {
                 const items = fujiwaProducts.filter((p) => p.categorySlug === category.slug);
 
                 return (
-                  <Fragment key={category.slug}>
-                    {/* Client reviews break up the catalog just ahead of the mosaics. */}
-                    {category.slug === "watermark-mosaics" && (
-                      <div className="-mx-4 sm:-mx-6 lg:-mx-8">
-                        <Reviews />
-                      </div>
-                    )}
-
-                    <div>
+                  <div key={category.slug}>
                     <div className="flex flex-wrap items-end justify-between gap-4 border-b border-slate-200 pb-4">
                       <div>
                         <h3 className="text-2xl font-extrabold text-brand sm:text-3xl">{category.name}</h3>
@@ -283,69 +176,6 @@ function App() {
                       </a>
                     </div>
 
-                    {/* Watermark Mosaics are single decorative motifs, so they get an
-                        image-forward layout instead of the text-heavy series cards. */}
-                    {category.slug === "watermark-mosaics" ? (
-                      <div className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
-                        {items.map((product) => (
-                          <a
-                            key={product.id}
-                            href={product.permalink}
-                            target="_blank"
-                            rel="noreferrer"
-                            className="group flex flex-col items-center rounded-[1.4rem] bg-white p-4 shadow-[0_12px_28px_rgba(37,90,168,0.12)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_18px_38px_rgba(37,90,168,0.22)]"
-                          >
-                            <div className="aspect-square w-full overflow-hidden rounded-full bg-skyline ring-1 ring-brand/10">
-                              <img
-                                src={product.image}
-                                alt={product.imageAlt || product.name}
-                                loading="lazy"
-                                className="h-full w-full scale-[0.72] object-contain mix-blend-multiply transition-transform duration-500 group-hover:scale-[0.8]"
-                              />
-                            </div>
-                            <h4 className="mt-4 text-center text-sm font-extrabold text-brand sm:text-base">
-                              {product.name}
-                            </h4>
-                          </a>
-                        ))}
-                      </div>
-                    ) : category.slug === "depth-markers" ? (
-                      /* Every marker is the same 6×6 tile — only the number differs.
-                         State the shared spec once, then show them as a swatch grid. */
-                      <div className="mt-6">
-                        <div className="flex flex-wrap items-center gap-x-6 gap-y-2 rounded-2xl bg-white px-5 py-4 text-sm text-slate-600 shadow-[0_8px_20px_rgba(37,90,168,0.08)]">
-                          <span className="font-extrabold text-brand">Every marker:</span>
-                          <span>6&#215;6 porcelain tile</span>
-                          <span>Black on white</span>
-                          <span>Smooth &amp; abrasive finishes</span>
-                          <span>Code-compliant</span>
-                        </div>
-
-                        <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-4">
-                          {items.map((product) => (
-                            <a
-                              key={product.id}
-                              href={product.permalink}
-                              target="_blank"
-                              rel="noreferrer"
-                              className="group overflow-hidden rounded-xl border-2 border-slate-200 bg-white transition-all duration-300 hover:-translate-y-1 hover:border-brand hover:shadow-[0_14px_30px_rgba(37,90,168,0.18)]"
-                            >
-                              <div className="aspect-square overflow-hidden border-b-2 border-slate-100 bg-white">
-                                <img
-                                  src={product.image}
-                                  alt={product.imageAlt || product.name}
-                                  loading="lazy"
-                                  className="h-full w-full object-contain p-2"
-                                />
-                              </div>
-                              <div className="px-3 py-2.5 text-center">
-                                <h4 className="text-[13px] font-extrabold text-brand">{product.name}</h4>
-                              </div>
-                            </a>
-                          ))}
-                        </div>
-                      </div>
-                    ) : (
                       <div className="mt-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
                         {items.map((product) => (
                           <a
@@ -376,9 +206,7 @@ function App() {
                           </a>
                         ))}
                       </div>
-                    )}
-                    </div>
-                  </Fragment>
+                  </div>
                 );
               })}
             </div>
@@ -396,36 +224,8 @@ function App() {
           </div>
         </section>
 
-        <section id="featured" className="bg-white py-16 sm:py-20">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="flex flex-col gap-4 text-center">
-              <p className="text-[12px] font-bold uppercase tracking-[0.28em] text-brand">Featured Products</p>
-              <h2 className="text-3xl font-extrabold text-brand sm:text-4xl">Pulled from Fujiwa&apos;s live homepage</h2>
-            </div>
-            <div className="mt-10 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-              {featuredSeries.map((series) => (
-                <a
-                  key={series.name}
-                  href={series.permalink}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="group overflow-hidden rounded-[1.4rem] bg-skyline shadow-[0_12px_28px_rgba(37,90,168,0.12)] transition-transform duration-300 hover:-translate-y-1"
-                >
-                  <img
-                    src={series.image}
-                    alt={series.name}
-                    loading="lazy"
-                    className="aspect-[4/3] w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                  />
-                  <div className="p-4">
-                    <h3 className="text-lg font-extrabold text-brand">{series.name}</h3>
-                    <div className="mt-3 text-sm font-bold text-brand">View series</div>
-                  </div>
-                </a>
-              ))}
-            </div>
-          </div>
-        </section>
+        <Reviews />
+
 
         <section id="inspiration" className="bg-brand py-16 text-white sm:py-20">
           <div className="mx-auto grid max-w-7xl gap-8 px-4 sm:px-6 lg:grid-cols-[1.05fr_0.95fr] lg:px-8">
@@ -508,7 +308,12 @@ function App() {
           </div>
 
           <div className="mt-10 text-center">
-            <a href="#cta" className="inline-flex rounded-full bg-brand px-6 py-3 text-sm font-bold text-white">
+            <a
+              href="https://www.fujiwatiles.com/pool-gallery/"
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex rounded-full bg-brand px-6 py-3 text-sm font-bold text-white transition-transform hover:-translate-y-0.5"
+            >
               View Gallery
             </a>
           </div>
@@ -526,7 +331,9 @@ function App() {
               Reach out and we can shape the product story around your space, from pool tile and pavers to finishes and accessories.
             </p>
             <a
-              href="#top"
+              href="https://www.fujiwatiles.com/products/fujiwa-tile-collections/"
+              target="_blank"
+              rel="noreferrer"
               className="mt-8 inline-flex rounded-full bg-brand px-6 py-3.5 text-sm font-bold text-white shadow-[0_10px_25px_rgba(37,90,168,0.35)] transition-transform hover:-translate-y-0.5"
             >
               Request A Free Sample

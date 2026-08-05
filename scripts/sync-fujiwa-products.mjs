@@ -12,7 +12,24 @@ const API = "https://www.fujiwatiles.com/wp-json/wc/store/v1";
 // also exposes per-series categories (e.g. METRO) that we intentionally skip.
 const CATEGORY_SLUGS = ["tile-collections", "watermark-mosaics", "depth-markers"];
 
-const PER_CATEGORY = 8;
+const PER_CATEGORY = 100;
+
+// The homepage catalog shows this exact set of series, in this order. Anything
+// else in Tile Collections is still reachable via the live store link.
+const TILE_SERIES = [
+  "DORIS Series",
+  "EROS 600 Series",
+  "FLORA Series",
+  "HEX Series",
+  "KAWA Series",
+  "METRO Series",
+  "NAMI 100 Series",
+  "NAMI 600 Series",
+];
+
+// Other categories are not rendered on the homepage; keep a small sample so the
+// data stays useful if they are surfaced again.
+const OTHER_CATEGORY_LIMIT = 8;
 
 async function getJson(url) {
   const response = await fetch(url);
@@ -34,7 +51,19 @@ async function main() {
     const products = [];
     for (const category of categories) {
       const batch = await getJson(`${API}/products?per_page=${PER_CATEGORY}&category=${category.id}`);
-      for (const product of batch) {
+
+      // Tile Collections is curated to TILE_SERIES order; other categories just
+      // take the first few the store returns.
+      const selected =
+        category.slug === "tile-collections"
+          ? TILE_SERIES.map((name) => {
+              const match = batch.find((p) => p.name === name);
+              if (!match) throw new Error(`series "${name}" not found in Tile Collections`);
+              return match;
+            })
+          : batch.slice(0, OTHER_CATEGORY_LIMIT);
+
+      for (const product of selected) {
         products.push({
           id: product.id,
           name: product.name,

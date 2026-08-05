@@ -83,6 +83,9 @@ body {
   background: var(--color-skyline);
   color: var(--color-ink);
   -webkit-font-smoothing: antialiased;
+  /* Full-bleed sections use 100vw, which counts the scrollbar. Without this the
+     page picks up a stray horizontal scroll. */
+  overflow-x: hidden;
 }
 
 ::selection {

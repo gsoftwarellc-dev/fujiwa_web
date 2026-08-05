@@ -39,22 +39,22 @@ export const fujiwaCategories: FujiwaCategory[] = [
 
 export const fujiwaProducts: FujiwaProduct[] = [
   {
-    "id": 987509169,
-    "name": "METRO Series",
-    "permalink": "https://www.fujiwatiles.com/products/metro-series/",
-    "image": "https://www.fujiwatiles.com/wp-content/uploads/2026/04/METRO-362-scaled.jpg",
-    "imageAlt": "METRO Series",
-    "description": "<p>We are excited to introduce our new 3&#215;6 porcelain tile, a versatile option suitable for pools, bathrooms, and kitchens.<br />\nIt features a smooth satin matte finish in soft, refined tones, offering a clean and modern aesthetic for a wide range of applications. Series Name: METRO</p>",
+    "id": 987509362,
+    "name": "DORIS Series",
+    "permalink": "https://www.fujiwatiles.com/products/doris-series/",
+    "image": "https://www.fujiwatiles.com/wp-content/uploads/2026/06/Doris-814-French-Grey.png",
+    "imageAlt": "DORIS Series",
+    "description": "<p>The DORIS Series blends modern sophistication with timeless elegance through its soft textures, natural movement, and refined tones. Designed for a variety of applications including swimming pools, spas, bathrooms, kitchens, and living spaces, this collection brings warmth, depth, and a luxurious aesthetic to any environment. Its subtle detailing and premium finish create a clean yet visually striking appearance perfect for both contemporary and classic designs.</p>",
     "on_sale": false,
     "categorySlug": "tile-collections"
   },
   {
-    "id": 987507223,
-    "name": "Vigan Series",
-    "permalink": "https://www.fujiwatiles.com/products/vigan-series/",
-    "image": "https://www.fujiwatiles.com/wp-content/uploads/2025/01/vigan-river-aqua-1.png",
-    "imageAlt": "Vigan Series",
-    "description": "<p>The VIGAN Series is crafted with versatility at its core, making it an excellent choice for both indoor and outdoor environments. Whether you&#8217;re designing a sunlit pool area or a cozy bathroom, the tiles&#8217; glossy finish adds a touch of understated elegance. The finish not only enhances the visual appeal but also reflects light beautifully, making any space feel brighter and more inviting.</p>\n<p>The VIGAN Series seamlessly blends durability with sophistication, ensuring it stands up to the elements while maintaining its elegant aesthetic over time.</p>",
+    "id": 987505305,
+    "name": "EROS 600 Series",
+    "permalink": "https://www.fujiwatiles.com/products/eros-600-series/",
+    "image": "https://www.fujiwatiles.com/wp-content/uploads/2024/02/eros-602.jpg",
+    "imageAlt": "EROS 600 Series",
+    "description": "<p>The contemporary Japanese patterns on these EROS tiles lend a hint of cutting-edge, modern-day look that is sure to leave everyone mesmerized.</p>",
     "on_sale": false,
     "categorySlug": "tile-collections"
   },
@@ -69,26 +69,6 @@ export const fujiwaProducts: FujiwaProduct[] = [
     "categorySlug": "tile-collections"
   },
   {
-    "id": 987506743,
-    "name": "PENNY ROUND Series",
-    "permalink": "https://www.fujiwatiles.com/products/penny-round-series/",
-    "image": "https://www.fujiwatiles.com/wp-content/uploads/2024/08/pnr-100.jpg",
-    "imageAlt": "PENNY ROUND Series",
-    "description": "<p>Penny Round Tiles are a timeless option for any home since they combine style, history, and functionality. These tiles give uniqueness to any area, whether you enjoy their modern or old appeal. They are versatile and go well with practically every type of design, from contemporary to vintage. With our selection of ten colors, you can express your creativity in your designs. Penny Tiles can be utilized in the kitchen, baths, and swimming pools, among other rooms in your house.</p>",
-    "on_sale": false,
-    "categorySlug": "tile-collections"
-  },
-  {
-    "id": 987506271,
-    "name": "NAMI 600 Series",
-    "permalink": "https://www.fujiwatiles.com/products/nami-600-series/",
-    "image": "https://www.fujiwatiles.com/wp-content/uploads/2024/05/nami-652.webp",
-    "imageAlt": "NAMI 600 Series",
-    "description": "<p>The Nami 600 series bares an impression of a scenic view of the ocean ambiance. The wavy pattern and perfect marine color combination on these tiles is reminiscent to the feeling of being on the beach right in the comfort of your own backyard.</p>",
-    "on_sale": false,
-    "categorySlug": "tile-collections"
-  },
-  {
     "id": 987506135,
     "name": "HEX Series",
     "permalink": "https://www.fujiwatiles.com/products/hex-series/",
@@ -99,22 +79,42 @@ export const fujiwaProducts: FujiwaProduct[] = [
     "categorySlug": "tile-collections"
   },
   {
-    "id": 987509362,
-    "name": "DORIS Series",
-    "permalink": "https://www.fujiwatiles.com/products/doris-series/",
-    "image": "https://www.fujiwatiles.com/wp-content/uploads/2026/06/Doris-814-French-Grey.png",
-    "imageAlt": "DORIS Series",
-    "description": "<p>The DORIS Series blends modern sophistication with timeless elegance through its soft textures, natural movement, and refined tones. Designed for a variety of applications including swimming pools, spas, bathrooms, kitchens, and living spaces, this collection brings warmth, depth, and a luxurious aesthetic to any environment. Its subtle detailing and premium finish create a clean yet visually striking appearance perfect for both contemporary and classic designs.</p>",
+    "id": 987505390,
+    "name": "KAWA Series",
+    "permalink": "https://www.fujiwatiles.com/products/kawa-series/",
+    "image": "https://www.fujiwatiles.com/wp-content/uploads/2024/02/kawa-52.jpg",
+    "imageAlt": "KAWA Series",
+    "description": "<p>Our KAWA Series is a classy embodiment of a fashionable tile with a touch of individuality. The striped decor and uneven lines matched with its pulsating color blend provide a chic look to revitalize any area which will make you stay and unwind.</p>",
     "on_sale": false,
     "categorySlug": "tile-collections"
   },
   {
-    "id": 987505792,
-    "name": "GLOSS SOLID Series",
-    "permalink": "https://www.fujiwatiles.com/products/gloss-solid-series/",
-    "image": "https://www.fujiwatiles.com/wp-content/uploads/2024/02/gs-black.jpg",
-    "imageAlt": "GLOSS SOLID Series",
-    "description": "<p>Gloss Solid Series is a range of tiles that can be used in swimming pools and other wet areas. They are perfect for modern homes looking to create a clean glossy, and simple look. The solid colors blend in with the surroundings while retaining their original color.</p>",
+    "id": 987509169,
+    "name": "METRO Series",
+    "permalink": "https://www.fujiwatiles.com/products/metro-series/",
+    "image": "https://www.fujiwatiles.com/wp-content/uploads/2026/04/METRO-362-scaled.jpg",
+    "imageAlt": "METRO Series",
+    "description": "<p>We are excited to introduce our new 3&#215;6 porcelain tile, a versatile option suitable for pools, bathrooms, and kitchens.<br />\nIt features a smooth satin matte finish in soft, refined tones, offering a clean and modern aesthetic for a wide range of applications. Series Name: METRO</p>",
+    "on_sale": false,
+    "categorySlug": "tile-collections"
+  },
+  {
+    "id": 987505686,
+    "name": "NAMI 100 Series",
+    "permalink": "https://www.fujiwatiles.com/products/nami-100-series/",
+    "image": "https://www.fujiwatiles.com/wp-content/uploads/2024/02/nami-152-fujiwatiles.webp",
+    "imageAlt": "NAMI 100 Series",
+    "description": "<p>The Nami 100 series bares an impression of a scenic view of the ocean ambiance. The wavy pattern and perfect marine color combination on these tiles is reminiscent to the feeling of being on the beach right in the comfort of your own backyard.</p>",
+    "on_sale": false,
+    "categorySlug": "tile-collections"
+  },
+  {
+    "id": 987506271,
+    "name": "NAMI 600 Series",
+    "permalink": "https://www.fujiwatiles.com/products/nami-600-series/",
+    "image": "https://www.fujiwatiles.com/wp-content/uploads/2024/05/nami-652.webp",
+    "imageAlt": "NAMI 600 Series",
+    "description": "<p>The Nami 600 series bares an impression of a scenic view of the ocean ambiance. The wavy pattern and perfect marine color combination on these tiles is reminiscent to the feeling of being on the beach right in the comfort of your own backyard.</p>",
     "on_sale": false,
     "categorySlug": "tile-collections"
   },

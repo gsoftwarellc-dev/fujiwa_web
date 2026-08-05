@@ -75,7 +75,7 @@ export default function SiteHeader() {
             833-985-2555
           </a>
           <a
-            href={`${SITE}/order-samples/`}
+            href={`${SITE}/products/fujiwa-tile-collections/`}
             target="_blank"
             rel="noreferrer"
             className="rounded-sm border border-white/40 bg-white px-3 py-1.5 font-bold tracking-[0.16em] text-brand transition-transform hover:-translate-y-0.5"
