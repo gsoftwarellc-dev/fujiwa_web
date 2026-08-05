@@ -6,14 +6,48 @@ const fallbackNotice = (message) => {
   console.warn(`[sync-fujiwa-products] ${message}`);
 };
 
+const API = "https://www.fujiwatiles.com/wp-json/wc/store/v1";
+
+// Category slugs we surface on the homepage, in display order. The live store
+// also exposes per-series categories (e.g. METRO) that we intentionally skip.
+const CATEGORY_SLUGS = ["tile-collections", "watermark-mosaics", "depth-markers"];
+
+const PER_CATEGORY = 8;
+
+async function getJson(url) {
+  const response = await fetch(url);
+  if (!response.ok) {
+    throw new Error(`HTTP ${response.status} for ${url}`);
+  }
+  return response.json();
+}
+
 async function main() {
   try {
-    const response = await fetch("https://www.fujiwatiles.com/wp-json/wc/store/v1/products?per_page=8");
-    if (!response.ok) {
-      throw new Error(`HTTP ${response.status}`);
+    const allCategories = await getJson(`${API}/products/categories?per_page=50`);
+    const categories = CATEGORY_SLUGS.map((slug) => {
+      const match = allCategories.find((c) => c.slug === slug);
+      if (!match) throw new Error(`category "${slug}" not found on the live store`);
+      return match;
+    });
+
+    const products = [];
+    for (const category of categories) {
+      const batch = await getJson(`${API}/products?per_page=${PER_CATEGORY}&category=${category.id}`);
+      for (const product of batch) {
+        products.push({
+          id: product.id,
+          name: product.name,
+          permalink: product.permalink,
+          image: product.images?.[0]?.src ?? "",
+          imageAlt: product.images?.[0]?.alt || product.name,
+          description: product.short_description ?? "",
+          on_sale: Boolean(product.on_sale),
+          categorySlug: category.slug,
+        });
+      }
     }
 
-    const products = await response.json();
     const lines = [
       "export type FujiwaProduct = {",
       "  id: number;",
@@ -23,21 +57,30 @@ async function main() {
       "  imageAlt: string;",
       "  description: string;",
       "  on_sale: boolean;",
+      "  categorySlug: string;",
       "};",
       "",
-      "export const fujiwaProducts: FujiwaProduct[] = [",
-      ...products.map((product) => {
+      "export type FujiwaCategory = {",
+      "  slug: string;",
+      "  name: string;",
+      "  permalink: string;",
+      "  count: number;",
+      "};",
+      "",
+      "export const fujiwaCategories: FujiwaCategory[] = [",
+      ...categories.map((category) => {
         const item = {
-          id: product.id,
-          name: product.name,
-          permalink: product.permalink,
-          image: product.images?.[0]?.src ?? "",
-          imageAlt: product.images?.[0]?.alt || product.name,
-          description: product.short_description ?? "",
-          on_sale: Boolean(product.on_sale),
+          slug: category.slug,
+          name: category.name,
+          permalink: category.permalink,
+          count: category.count ?? 0,
         };
         return `  ${JSON.stringify(item, null, 2).replace(/\n/g, "\n  ")},`;
       }),
+      "];",
+      "",
+      "export const fujiwaProducts: FujiwaProduct[] = [",
+      ...products.map((product) => `  ${JSON.stringify(product, null, 2).replace(/\n/g, "\n  ")},`),
       "];",
       "",
     ];

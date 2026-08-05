@@ -12,6 +12,18 @@
 
   --animate-float: float 7s ease-in-out infinite;
   --animate-soft-bob: soft-bob 9s ease-in-out infinite;
+  --animate-marquee: marquee 45s linear infinite;
+}
+
+/* The track renders the partner list twice; shifting by exactly -50%
+   lands on the duplicate, so the loop restarts with no visible jump. */
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
 }
 
 @keyframes float {
@@ -53,4 +65,11 @@ body {
 
 .text-balance {
   text-wrap: balance;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee {
+    animation: none;
+    transform: none;
+  }
 }
