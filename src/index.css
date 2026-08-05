@@ -26,6 +26,33 @@
   }
 }
 
+/* Review rows scroll in alternating directions at per-row speeds. */
+@keyframes marquee-left {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes marquee-right {
+  from {
+    transform: translateX(-50%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+.marquee-left {
+  animation: marquee-left var(--speed, 45s) linear infinite;
+}
+
+.marquee-right {
+  animation: marquee-right var(--speed, 50s) linear infinite;
+}
+
 @keyframes float {
   0%,
   100% {
@@ -68,7 +95,9 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .animate-marquee {
+  .animate-marquee,
+  .marquee-left,
+  .marquee-right {
     animation: none;
     transform: none;
   }

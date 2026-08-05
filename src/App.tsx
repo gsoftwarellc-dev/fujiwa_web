@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { Fragment, useState } from "react";
+import Reviews from "./components/Reviews";
 import SiteFooter, { SocialLinks } from "./components/SiteFooter";
 import SiteHeader from "./components/SiteHeader";
 import heroImage from "./assets/img/hero.webp";
@@ -136,20 +137,12 @@ function App() {
               alt="Luxury pool and outdoor living space"
               className="absolute inset-0 h-full w-full object-cover"
             />
-            <iframe
-              src="https://www.youtube.com/embed/Ixf3cp9Yb4k?autoplay=1&mute=1&loop=1&playlist=Ixf3cp9Yb4k&controls=0&showinfo=0&rel=0&modestbranding=1&playsinline=1&disablekb=1&iv_load_policy=3"
-              title="Fujiwa background video"
-              tabIndex={-1}
-              aria-hidden="true"
-              allow="autoplay; encrypted-media; picture-in-picture"
-              allowFullScreen
-              className="pointer-events-none absolute left-1/2 top-1/2 h-[56.25vw] min-h-full w-[177.78vh] min-w-full -translate-x-1/2 -translate-y-1/2 border-0"
-            />
+
             <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(10,25,47,0.8)_0%,rgba(10,25,47,0.46)_40%,rgba(10,25,47,0.18)_100%)]" />
             <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(64,132,228,0.22),transparent_42%),radial-gradient(circle_at_bottom_right,rgba(21,100,171,0.18),transparent_36%)]" />
           </div>
 
-          <div className="relative mx-auto flex min-h-[78vh] max-w-7xl items-center px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
+          <div className="relative mx-auto grid min-h-[78vh] max-w-7xl items-center gap-10 px-4 py-12 sm:px-6 lg:grid-cols-2 lg:px-8 lg:py-16">
             <div className="max-w-2xl text-white">
               <p className="mb-5 text-[12px] font-bold uppercase tracking-[0.32em] text-sky-200">
                 Material Needs
@@ -170,16 +163,32 @@ function App() {
                   href="#products"
                   className="rounded-full bg-brand px-6 py-3.5 text-sm font-bold text-white shadow-[0_10px_25px_rgba(37,90,168,0.3)] transition-transform hover:-translate-y-0.5"
                 >
-                  See Our Series
+                  View Products
                 </a>
                 <a
-                  href="#gallery"
+                  href="https://www.fujiwatiles.com/order-samples/"
+                  target="_blank"
+                  rel="noreferrer"
                   className="rounded-full bg-white px-6 py-3.5 text-sm font-bold text-brand transition-transform hover:-translate-y-0.5"
                 >
-                  See Newest Tiles
+                  Order Sample
                 </a>
               </div>
 
+            </div>
+
+            <div className="w-full">
+              <div className="overflow-hidden rounded-[1.5rem] border border-white/20 bg-slate-900/40 shadow-2xl shadow-black/30">
+                <div className="relative aspect-video">
+                  <iframe
+                    src="https://www.youtube.com/embed/Ixf3cp9Yb4k?autoplay=1&mute=1&loop=1&playlist=Ixf3cp9Yb4k&controls=0&showinfo=0&rel=0&modestbranding=1&playsinline=1&disablekb=1&iv_load_policy=3"
+                    title="Fujiwa preview video"
+                    allow="autoplay; encrypted-media; picture-in-picture"
+                    allowFullScreen
+                    className="absolute inset-0 h-full w-full border-0"
+                  />
+                </div>
+              </div>
             </div>
           </div>
         </section>
@@ -248,7 +257,15 @@ function App() {
                 const items = fujiwaProducts.filter((p) => p.categorySlug === category.slug);
 
                 return (
-                  <div key={category.slug}>
+                  <Fragment key={category.slug}>
+                    {/* Client reviews break up the catalog just ahead of the mosaics. */}
+                    {category.slug === "watermark-mosaics" && (
+                      <div className="-mx-4 sm:-mx-6 lg:-mx-8">
+                        <Reviews />
+                      </div>
+                    )}
+
+                    <div>
                     <div className="flex flex-wrap items-end justify-between gap-4 border-b border-slate-200 pb-4">
                       <div>
                         <h3 className="text-2xl font-extrabold text-brand sm:text-3xl">{category.name}</h3>
@@ -266,37 +283,102 @@ function App() {
                       </a>
                     </div>
 
-                    <div className="mt-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-                      {items.map((product) => (
-                        <a
-                          key={product.id}
-                          href={product.permalink}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="group overflow-hidden rounded-[1.4rem] bg-white shadow-[0_12px_28px_rgba(37,90,168,0.12)] transition-transform duration-300 hover:-translate-y-1"
-                        >
-                          <div className="relative">
-                            <img
-                              src={product.image}
-                              alt={product.imageAlt || product.name}
-                              loading="lazy"
-                              className="aspect-[4/3] w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                            />
-                            <span className="absolute left-3 top-3 rounded-full bg-brand/90 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.16em] text-white">
-                              {category.name}
-                            </span>
-                          </div>
-                          <div className="p-4">
-                            <h4 className="text-lg font-extrabold text-brand">{product.name}</h4>
-                            <p className="mt-2 text-sm leading-6 text-slate-600">
-                              {stripHtml(product.description).slice(0, 120)}
-                            </p>
-                            <div className="mt-4 text-sm font-bold text-brand">View product</div>
-                          </div>
-                        </a>
-                      ))}
+                    {/* Watermark Mosaics are single decorative motifs, so they get an
+                        image-forward layout instead of the text-heavy series cards. */}
+                    {category.slug === "watermark-mosaics" ? (
+                      <div className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
+                        {items.map((product) => (
+                          <a
+                            key={product.id}
+                            href={product.permalink}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="group flex flex-col items-center rounded-[1.4rem] bg-white p-4 shadow-[0_12px_28px_rgba(37,90,168,0.12)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_18px_38px_rgba(37,90,168,0.22)]"
+                          >
+                            <div className="aspect-square w-full overflow-hidden rounded-full bg-skyline ring-1 ring-brand/10">
+                              <img
+                                src={product.image}
+                                alt={product.imageAlt || product.name}
+                                loading="lazy"
+                                className="h-full w-full scale-[0.72] object-contain mix-blend-multiply transition-transform duration-500 group-hover:scale-[0.8]"
+                              />
+                            </div>
+                            <h4 className="mt-4 text-center text-sm font-extrabold text-brand sm:text-base">
+                              {product.name}
+                            </h4>
+                          </a>
+                        ))}
+                      </div>
+                    ) : category.slug === "depth-markers" ? (
+                      /* Every marker is the same 6×6 tile — only the number differs.
+                         State the shared spec once, then show them as a swatch grid. */
+                      <div className="mt-6">
+                        <div className="flex flex-wrap items-center gap-x-6 gap-y-2 rounded-2xl bg-white px-5 py-4 text-sm text-slate-600 shadow-[0_8px_20px_rgba(37,90,168,0.08)]">
+                          <span className="font-extrabold text-brand">Every marker:</span>
+                          <span>6&#215;6 porcelain tile</span>
+                          <span>Black on white</span>
+                          <span>Smooth &amp; abrasive finishes</span>
+                          <span>Code-compliant</span>
+                        </div>
+
+                        <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-4">
+                          {items.map((product) => (
+                            <a
+                              key={product.id}
+                              href={product.permalink}
+                              target="_blank"
+                              rel="noreferrer"
+                              className="group overflow-hidden rounded-xl border-2 border-slate-200 bg-white transition-all duration-300 hover:-translate-y-1 hover:border-brand hover:shadow-[0_14px_30px_rgba(37,90,168,0.18)]"
+                            >
+                              <div className="aspect-square overflow-hidden border-b-2 border-slate-100 bg-white">
+                                <img
+                                  src={product.image}
+                                  alt={product.imageAlt || product.name}
+                                  loading="lazy"
+                                  className="h-full w-full object-contain p-2"
+                                />
+                              </div>
+                              <div className="px-3 py-2.5 text-center">
+                                <h4 className="text-[13px] font-extrabold text-brand">{product.name}</h4>
+                              </div>
+                            </a>
+                          ))}
+                        </div>
+                      </div>
+                    ) : (
+                      <div className="mt-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+                        {items.map((product) => (
+                          <a
+                            key={product.id}
+                            href={product.permalink}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="group overflow-hidden rounded-[1.4rem] bg-white shadow-[0_12px_28px_rgba(37,90,168,0.12)] transition-transform duration-300 hover:-translate-y-1"
+                          >
+                            <div className="relative">
+                              <img
+                                src={product.image}
+                                alt={product.imageAlt || product.name}
+                                loading="lazy"
+                                className="aspect-[4/3] w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                              />
+                              <span className="absolute left-3 top-3 rounded-full bg-brand/90 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.16em] text-white">
+                                {category.name}
+                              </span>
+                            </div>
+                            <div className="p-4">
+                              <h4 className="text-lg font-extrabold text-brand">{product.name}</h4>
+                              <p className="mt-2 text-sm leading-6 text-slate-600">
+                                {stripHtml(product.description).slice(0, 120)}
+                              </p>
+                              <div className="mt-4 text-sm font-bold text-brand">View product</div>
+                            </div>
+                          </a>
+                        ))}
+                      </div>
+                    )}
                     </div>
-                  </div>
+                  </Fragment>
                 );
               })}
             </div>
@@ -387,44 +469,48 @@ function App() {
         </section>
 
         <section id="gallery" className="bg-skyline py-16 sm:py-20">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="mx-auto max-w-3xl text-center">
-              <h2 className="text-3xl font-extrabold text-brand sm:text-4xl">Gallery</h2>
-              <p className="mt-4 text-sm leading-7 text-black sm:text-base">
-                Finished pools, spas, and outdoor spaces built with Fujiwa porcelain — see how the tile looks in
-                daylight, underwater, and at the waterline before you specify it.
-              </p>
-            </div>
+          <div className="mx-auto max-w-3xl px-4 text-center sm:px-6 lg:px-8">
+            <h2 className="text-3xl font-extrabold text-brand sm:text-4xl">Gallery</h2>
+            <p className="mt-4 text-sm leading-7 text-black sm:text-base">
+              Finished pools, spas, and outdoor spaces built with Fujiwa porcelain — see how the tile looks in
+              daylight, underwater, and at the waterline before you specify it.
+            </p>
+          </div>
 
-            <div className="mt-10 grid gap-4 md:grid-cols-12">
+          <div className="mt-10 w-full px-3 sm:px-4">
+            {/* Mosaic layout. These four indices are the set that tiles a 4-column
+                grid with no leftover gaps for 8 images. */}
+            <div className="grid auto-rows-[12rem] grid-cols-2 gap-3 md:grid-cols-4 lg:auto-rows-[15rem]">
               {galleryImages.map((image, index) => {
-                const spans = [
-                  "md:col-span-4",
-                  "md:col-span-5",
-                  "md:col-span-3",
-                  "md:col-span-5",
-                  "md:col-span-4",
-                  "md:col-span-3",
-                  "md:col-span-7",
-                  "md:col-span-5",
-                ];
+                const featured = [1, 3, 4, 5].includes(index);
 
                 return (
-                  <img
+                  <figure
                     key={image}
-                    src={image}
-                    alt={`Gallery ${index + 1}`}
-                    className={`h-52 w-full rounded-[1.2rem] object-cover md:h-56 ${spans[index]}`}
-                  />
+                    className={`group relative overflow-hidden rounded-[1.2rem] shadow-[0_12px_28px_rgba(37,90,168,0.12)] ${
+                      featured ? "row-span-2" : ""
+                    }`}
+                  >
+                    <img
+                      src={image}
+                      alt={`Fujiwa pool installation ${index + 1}`}
+                      loading="lazy"
+                      className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
+                    />
+                    <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_top,rgba(10,25,47,0.65)_0%,transparent_55%)] opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+                    <figcaption className="pointer-events-none absolute bottom-0 left-0 right-0 translate-y-3 p-4 text-sm font-bold text-white opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
+                      Fujiwa porcelain in place
+                    </figcaption>
+                  </figure>
                 );
               })}
             </div>
+          </div>
 
-            <div className="mt-10 text-center">
-              <a href="#cta" className="inline-flex rounded-full bg-brand px-6 py-3 text-sm font-bold text-white">
-                View Gallery
-              </a>
-            </div>
+          <div className="mt-10 text-center">
+            <a href="#cta" className="inline-flex rounded-full bg-brand px-6 py-3 text-sm font-bold text-white">
+              View Gallery
+            </a>
           </div>
         </section>
 
