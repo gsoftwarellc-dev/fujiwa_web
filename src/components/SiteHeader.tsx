@@ -12,11 +12,13 @@ const navLinks: NavLink[] = [
   { label: "Home", href: "#top" },
   {
     label: "Products",
-    href: "#products",
+    href: "/products",
     children: [
-      { label: "Tiles", href: `${SITE}/products/fujiwa-tile-collections/`, external: true },
-      { label: "Mosaics", href: `${SITE}/products/watermark-mosaics/`, external: true },
-      { label: "Markers", href: `${SITE}/products/depth-markers/`, external: true },
+      { label: "All Products", href: "/products" },
+      { label: "Tiles", href: "/products?category=tile-collections" },
+      { label: "Mosaics", href: "/products?category=watermark-mosaics" },
+      { label: "Markers", href: "/products?category=depth-markers" },
+      { label: "Order Samples", href: "/order" },
       { label: "Lids", href: `${SITE}/wp-content/uploads/2020/02/HIDE-FLYER.pdf`, external: true },
       {
         label: "Catalog",
@@ -32,10 +34,10 @@ const navLinks: NavLink[] = [
     href: "#inspiration",
     children: [
       { label: "Contact Us", href: "/contact" },
-      { label: "Locations", href: `${SITE}/locations/`, external: true },
-      { label: "About Us", href: `${SITE}/about-fujiwa-tiles/`, external: true },
+      { label: "Locations", href: "/locations" },
+      { label: "About Us", href: "/about" },
       { label: "Testimonials", href: `${SITE}/testimonials/`, external: true },
-      { label: "Careers", href: `${SITE}/fujiwa-tiles-careers/`, external: true },
+      { label: "Careers", href: "/careers" },
       { label: "Blog", href: `${SITE}/blog/`, external: true },
     ],
   },
@@ -58,6 +60,10 @@ export default function SiteHeader() {
   // send them back to "/" with the hash rather than to a dead in-page target.
   const sectionHref = (hash: string) => (onHome ? hash : `/${hash}`);
 
+  // Menu entries are either in-page anchors ("#products") or real routes
+  // ("/products"); only the former go through sectionHref.
+  const isAnchor = (href: string) => href.startsWith("#");
+
   const topLinkClass =
     "text-[17px] font-extrabold text-black transition-colors hover:text-brand";
   const dropdownItemClass =
@@ -74,14 +80,12 @@ export default function SiteHeader() {
           <a href="tel:8339852555" className="transition-opacity hover:opacity-80">
             833-985-2555
           </a>
-          <a
-            href={`${SITE}/products/fujiwa-tile-collections/`}
-            target="_blank"
-            rel="noreferrer"
+          <Link
+            to="/order"
             className="rounded-sm border border-white/40 bg-white px-3 py-1.5 font-bold tracking-[0.16em] text-brand transition-transform hover:-translate-y-0.5"
           >
             Order Sample
-          </a>
+          </Link>
         </div>
       </div>
 
@@ -95,15 +99,27 @@ export default function SiteHeader() {
           {navLinks.map((link) =>
             link.children ? (
               <div key={link.label} className="group pointer-events-auto relative">
-                <a
-                  href={sectionHref(link.href)}
-                  className="flex items-center gap-1 py-2 text-[17px] font-extrabold text-black transition-colors group-hover:text-brand"
-                >
-                  {link.label}
-                  <span aria-hidden="true" className="text-[11px]">
-                    ▾
-                  </span>
-                </a>
+                {isAnchor(link.href) ? (
+                  <a
+                    href={sectionHref(link.href)}
+                    className="flex items-center gap-1 py-2 text-[17px] font-extrabold text-black transition-colors group-hover:text-brand"
+                  >
+                    {link.label}
+                    <span aria-hidden="true" className="text-[11px]">
+                      ▾
+                    </span>
+                  </a>
+                ) : (
+                  <Link
+                    to={link.href}
+                    className="flex items-center gap-1 py-2 text-[17px] font-extrabold text-black transition-colors group-hover:text-brand"
+                  >
+                    {link.label}
+                    <span aria-hidden="true" className="text-[11px]">
+                      ▾
+                    </span>
+                  </Link>
+                )}
 
                 <div className="invisible absolute left-1/2 top-full z-50 min-w-[15rem] -translate-x-1/2 rounded-2xl border border-slate-200 bg-white p-2 opacity-0 shadow-[0_16px_36px_rgba(37,90,168,0.18)] transition-all duration-200 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
                   {link.children.map((child) =>
@@ -136,13 +152,19 @@ export default function SiteHeader() {
                 {link.label}
               </a>
             ) : (
-              <a
-                key={link.label}
-                href={sectionHref(link.href)}
-                className={`pointer-events-auto ${topLinkClass}`}
-              >
-                {link.label}
-              </a>
+              isAnchor(link.href) ? (
+                <a
+                  key={link.label}
+                  href={sectionHref(link.href)}
+                  className={`pointer-events-auto ${topLinkClass}`}
+                >
+                  {link.label}
+                </a>
+              ) : (
+                <Link key={link.label} to={link.href} className={`pointer-events-auto ${topLinkClass}`}>
+                  {link.label}
+                </Link>
+              )
             )
           )}
           <Link
@@ -189,13 +211,19 @@ export default function SiteHeader() {
                   {link.label}
                 </a>
               ) : (
-                <a
-                  href={sectionHref(link.href)}
-                  onClick={() => setMenuOpen(false)}
-                  className={mobileLinkClass}
-                >
-                  {link.label}
-                </a>
+                isAnchor(link.href) ? (
+                  <a
+                    href={sectionHref(link.href)}
+                    onClick={() => setMenuOpen(false)}
+                    className={mobileLinkClass}
+                  >
+                    {link.label}
+                  </a>
+                ) : (
+                  <Link to={link.href} onClick={() => setMenuOpen(false)} className={mobileLinkClass}>
+                    {link.label}
+                  </Link>
+                )
               )}
 
               {link.children && (
